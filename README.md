@@ -1,8 +1,10 @@
 # 道渊小手机
 
-面向 SillyTavern 的道渊世界观内嵌手机前端。当前正式发行版为 **V1.3.13 R8.3**。下载见 [GitHub Release](https://github.com/linxin1925/DaoYuan-Phone/releases/tag/v1.3.13)。
+面向 SillyTavern 的道渊世界观内嵌手机前端。当前正式发行版为 **V1.3.14 R8.3**。下载见 [GitHub Release](https://github.com/linxin1925/DaoYuan-Phone/releases/tag/v1.3.14)。
 
 ## 功能
+
+- V1.3.14 修复原生编辑期间仍提交其他楼层的排队正文更新、改变聊天位置的问题。打开小铅笔后暂停整个正文队列，保存或取消完成后合并更新；编辑切换及该次正文提交保持当前楼层位置，手动滚动解除切换中的位置回补。保留草稿、光标、思维链规则、手机按钮、立绘与悬浮窗。
 
 - V1.3.13 在正文美化设置中加入「思維鏈排除規則」窗口：按酒馆预设分别保存，也可使用共用规则；支持外层标签、粘贴思维链示例和文字起讫。跳过代码示例与注释中的正文标签，边界不明确时保留原文。
 - 正文边界复用已编译规则与最多八篇、总量受限的缓存。重复保存或有效规则未改变时不刷新；改变规则只安排近期五则正文，生成和后续处理完成后再合并执行。
@@ -47,9 +49,9 @@
 
 当前 R8.3 发行提供：
 
-- [V1.3.13-R8.3.json — 完整数据库安装版](https://github.com/linxin1925/DaoYuan-Phone/releases/download/v1.3.13/V1.3.13-R8.3.json)：脚本完整内置，下载后在酒馆助手的「脚本」页导入。
-- [V1.3.13-R8.3-CDN.json — CDN 外链安装版](https://github.com/linxin1925/DaoYuan-Phone/releases/download/v1.3.13/V1.3.13-R8.3-CDN.json)：从版本清单加载线上运行时，后续可在小手机设置检查更新。
-- [V1.3.13-R8.3-source.zip — 完整原始码](https://github.com/linxin1925/DaoYuan-Phone/releases/download/v1.3.13/V1.3.13-R8.3-source.zip)：供开发和协作使用，无需导入酒馆助手。
+- [V1.3.14-R8.3.json — 完整数据库安装版](https://github.com/linxin1925/DaoYuan-Phone/releases/download/v1.3.14/V1.3.14-R8.3.json)：脚本完整内置，下载后在酒馆助手的「脚本」页导入。
+- [V1.3.14-R8.3-CDN.json — CDN 外链安装版](https://github.com/linxin1925/DaoYuan-Phone/releases/download/v1.3.14/V1.3.14-R8.3-CDN.json)：从版本清单加载线上运行时，后续可在小手机设置检查更新。
+- [V1.3.14-R8.3-source.zip — 完整原始码](https://github.com/linxin1925/DaoYuan-Phone/releases/download/v1.3.14/V1.3.14-R8.3-source.zip)：供开发和协作使用，无需导入酒馆助手。
 
 完整数据库版与 CDN 外链版选择一份启用；导入前先停用旧的小手机脚本，保持酒馆助手的「渲染」功能开启。更新前请保存正在编辑的聊天与输入框草稿，并等待生成结束；一键更新会刷新酒馆。
 
@@ -57,7 +59,7 @@
 
 ## 本地开发
 
-R8.3 的完整原始码以本次 Release 附件 `V1.3.13-R8.3-source.zip` 为准，要求 Node.js 24.14 或以上、pnpm 10.28.2。当前仓库 main 的历史 TypeScript 预览源码尚未整体同步发行快照；开发 R8.3 请解压本次完整原始码包。正式构建采用带哈希校验的 R8 快照与共享后台逻辑，不能将历史 Vite 预览结果直接替代发行包。
+R8.3 的完整原始码以本次 Release 附件 `V1.3.14-R8.3-source.zip` 为准，要求 Node.js 24.14 或以上、pnpm 10.28.2。当前仓库 main 的历史 TypeScript 预览源码尚未整体同步发行快照；开发 R8.3 请解压本次完整原始码包。正式构建采用带哈希校验的 R8 快照与共享后台逻辑，不能将历史 Vite 预览结果直接替代发行包。
 
 ```bash
 cd app
@@ -68,6 +70,8 @@ pnpm test:r8-thought-rules
 ```
 
 在 R8.3 完整原始码包中，`pnpm check` 会执行类型与既有回归检查、源码预览构建、正式包生成及来源校验；`pnpm test:r8-browser` 另验证完整脚本、正文设置、立绘与酒馆助手渲染协作。浏览器测试需要本机 Chrome/Chromium。固定提交比对还需要 Git 仓库及版本清单引用的提交对象；只解压源码 ZIP 时，应先把源码放进仓库检出目录，并取得清单对应的提交，再运行完整发布校验。
+
+原生楼层滚动专项可执行 `pnpm test:r8-native-scroll -- --tavern-source <本机script.js> --jquery <本机jQuery.js> --lodash <本机lodash.js> --tavern-style <本机style.css> --save`。这些只读参考文件留在本机；测试在隔离浏览器中使用合成聊天，不操作实际聊天室。
 
 ## 发布说明
 
