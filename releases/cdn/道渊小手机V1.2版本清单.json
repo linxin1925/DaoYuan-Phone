@@ -1,10 +1,10 @@
 {
     "schemaVersion":  1,
     "channel":  "v1.2-main",
-    "version":  "1.3.14",
-    "commit":  "5aa91c2d416054d5b81862eb5cd98838dcc55892",
+    "version":  "1.3.15",
+    "commit":  "018f19e1292c659e594f8faf0857d95a43cf9d76",
     "runtimePath":  "releases/cdn/道渊小手机V1.2外链运行时.js",
-    "runtimeSha256":  "469dfaea332d4002efd8d75b9dba217952bcbe348e55b89139420ab9f692f723",
-    "buildId":  "cb84418862cbdf596e16bab6b15f31968a7ce642e07684fd40120f935027301d",
-    "publishedAt":  "2026-12-02T02:43:34.767Z"
+    "runtimeSha256":  "626ac4041a85117395b5a5d2ffd74196122d9bb8052c21cb56530598dcaa3cde",
+    "buildId":  "1a36fa66f292bccdbaa52be166086ffc29f9378578d18121e7a2b86af97b79cf",
+    "publishedAt":  "2026-12-03T05:59:18.995Z"
 }
