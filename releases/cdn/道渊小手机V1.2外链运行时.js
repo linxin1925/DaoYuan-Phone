@@ -13271,7 +13271,7 @@ promise.catch(()=>{if(globalThis[key]===entry)delete globalThis[key];});return p
 
 if(typeof globalThis.__daoyuanPhoneUpdate?.apply==='function')await bootDaoyuanPhone();
 else {
-const options={"manifests":[],"api":"https://api.github.com/repos/linxin1925/DaoYuan-Phone/contents/releases/cdn/%E9%81%93%E6%B8%8A%E5%B0%8F%E6%89%8B%E6%9C%BAV1.2%E7%89%88%E6%9C%AC%E6%B8%85%E5%8D%95.json?ref=main","fallback":[],"fallbackRef":"37f771be57103bdd915dc6664153270c0b1c109c","path":"%E9%81%93%E6%B8%8A%E5%B0%8F%E6%89%8B%E6%9C%BAV1.2%E5%A4%96%E9%93%BE%E8%BF%90%E8%A1%8C%E6%97%B6.js","manifestPath":"releases/cdn/道渊小手机V1.2外链运行时.js","embeddedBaseline":"2026-12-10T04:00:00.000Z","bundledLabel":"V1.3.16 R8.3","embeddedBuildId":"8b9e5d69c24feab2de00660b0858626d8d736f4b7225a0c01a46671d5de3959f"};
+const options={"manifests":[],"api":"https://api.github.com/repos/linxin1925/DaoYuan-Phone/contents/releases/cdn/%E9%81%93%E6%B8%8A%E5%B0%8F%E6%89%8B%E6%9C%BAV1.2%E7%89%88%E6%9C%AC%E6%B8%85%E5%8D%95.json?ref=main","fallback":[],"fallbackRef":"37f771be57103bdd915dc6664153270c0b1c109c","path":"%E9%81%93%E6%B8%8A%E5%B0%8F%E6%89%8B%E6%9C%BAV1.2%E5%A4%96%E9%93%BE%E8%BF%90%E8%A1%8C%E6%97%B6.js","manifestPath":"releases/cdn/道渊小手机V1.2外链运行时.js","embeddedBaseline":"2026-12-10T02:01:00.000Z","bundledLabel":"V1.3.16 R8.3","embeddedBuildId":"8b9e5d69c24feab2de00660b0858626d8d736f4b7225a0c01a46671d5de3959f"};
 const loadedRef=new URL(import.meta.url).pathname.match(/@([a-f0-9]{40})\//i)?.[1];
 if(loadedRef){options.loadedRef=loadedRef;options.fallbackRef=loadedRef;}
 await (async function loadCdnPhone({ manifests, api, fallback, fallbackRef, path, manifestPath, loadedRef, embeddedBaseline, embeddedBuildId, bundledLabel = '本地内置版' }, bootLocal) {
