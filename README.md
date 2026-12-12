@@ -1,8 +1,10 @@
 # 道渊小手机
 
-面向 SillyTavern 的道渊世界观内嵌手机前端。当前正式发行版为 **V1.3.16 R8.3**。下载见 [GitHub Release](https://github.com/linxin1925/DaoYuan-Phone/releases/tag/v1.3.16)。
+面向 SillyTavern 的道渊世界观内嵌手机前端。当前正式发行版为 **V1.3.17 R8.3**。下载见 [GitHub Release](https://github.com/linxin1925/DaoYuan-Phone/releases/tag/v1.3.17)。
 
 ## 功能
+
+- V1.3.17 修复工坊图片清单晚到、切换后未同步及离线时漏用基本立绘缓存的问题。MVU「同步最新图片库」等待清单保存完成后才报告成功；重开先恢复最近一次成功同步且属于当前聊天的工坊快照，再更新远程数据。快照仅含网址与角色／主题资料，最多一份 2MB；其他聊天按各自工坊清单载入，明确移除 DLC 后不会复活。没有新增后台轮询。
 
 - V1.3.16 修复智绘姬 st-chatu8 图片重新挂载时的正文跳动：保留已载入图片及交互，复用完成的正文，图片高度改变时维持阅读位置；原生编辑和生成期间暂停位置回补，手动滚动优先。新增监听可完整清理，没有新增后台轮询。
 
@@ -53,9 +55,9 @@
 
 当前 R8.3 发行提供：
 
-- [V1.3.16-R8.3.json — 完整数据库安装版](https://github.com/linxin1925/DaoYuan-Phone/releases/download/v1.3.16/V1.3.16-R8.3.json)：脚本完整内置，下载后在酒馆助手的「脚本」页导入。
-- [V1.3.16-R8.3-CDN.json — CDN 外链安装版](https://github.com/linxin1925/DaoYuan-Phone/releases/download/v1.3.16/V1.3.16-R8.3-CDN.json)：从版本清单加载线上运行时，后续可在小手机设置检查更新。
-- [V1.3.16-R8.3-source.zip — 完整原始码](https://github.com/linxin1925/DaoYuan-Phone/releases/download/v1.3.16/V1.3.16-R8.3-source.zip)：供开发和协作使用，无需导入酒馆助手。
+- [V1.3.17-R8.3.json — 完整数据库安装版](https://github.com/linxin1925/DaoYuan-Phone/releases/download/v1.3.17/V1.3.17-R8.3.json)：脚本完整内置，下载后在酒馆助手的「脚本」页导入。
+- [V1.3.17-R8.3-CDN.json — CDN 外链安装版](https://github.com/linxin1925/DaoYuan-Phone/releases/download/v1.3.17/V1.3.17-R8.3-CDN.json)：从版本清单加载线上运行时，后续可在小手机设置检查更新。
+- [V1.3.17-R8.3-source.zip — 完整原始码](https://github.com/linxin1925/DaoYuan-Phone/releases/download/v1.3.17/V1.3.17-R8.3-source.zip)：供开发和协作使用，无需导入酒馆助手。
 
 完整数据库版与 CDN 外链版选择一份启用；导入前先停用旧的小手机脚本，保持酒馆助手的「渲染」功能开启。更新前请保存正在编辑的聊天与输入框草稿，并等待生成结束；一键更新会刷新酒馆。
 
@@ -63,7 +65,7 @@
 
 ## 本地开发
 
-R8.3 的完整原始码以本次 Release 附件 `V1.3.16-R8.3-source.zip` 为准，要求 Node.js 24.14 或以上、pnpm 10.28.2。当前仓库 main 的历史 TypeScript 预览源码尚未整体同步发行快照；开发 R8.3 请解压本次完整原始码包。正式构建采用带哈希校验的 R8 快照与共享后台逻辑，不能将历史 Vite 预览结果直接替代发行包。
+R8.3 的完整原始码以本次 Release 附件 `V1.3.17-R8.3-source.zip` 为准，要求 Node.js 24.14 或以上、pnpm 10.28.2。当前仓库 main 的历史 TypeScript 预览源码尚未整体同步发行快照；开发 R8.3 请解压本次完整原始码包。正式构建采用带哈希校验的 R8 快照与共享后台逻辑，不能将历史 Vite 预览结果直接替代发行包。
 
 ```bash
 cd app
@@ -73,6 +75,7 @@ pnpm test:r8-browser
 pnpm test:r8-thought-rules
 pnpm test:r8-settings-storage
 pnpm test:r8-settings-browser
+pnpm test:r8-portrait-persistence
 ```
 
 在 R8.3 完整原始码包中，`pnpm check` 会执行类型与既有回归检查、源码预览构建、正式包生成及来源校验；`pnpm test:r8-browser` 另验证完整脚本、正文设置、立绘与酒馆助手渲染协作。浏览器测试需要本机 Chrome/Chromium。固定提交比对还需要 Git 仓库及版本清单引用的提交对象；只解压源码 ZIP 时，应先把源码放进仓库检出目录，并取得清单对应的提交，再运行完整发布校验。
